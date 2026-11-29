@@ -58,7 +58,8 @@
   addCat("Sowgatlyk", "Sowgatlyk önümler", "Сувенирная продукция", "🎁", "img/sowgatlyk.jpg", "Breloklar we antistressler~Брелки и антистрессы|Gapjyklar we kopilkalar~Кошельки и копилки|Sowgatlyk gutular we aýnalar~Подарочные коробки и зеркала");
   addCat("Kompýuter", "Kompýuter enjamlary", "Компьютерная техника", "💻", "img/kompyuter.jpg", "Fleşkalar we diskler~Носители информации и флешки|Syçanjyk halylary we aksessuarlar~Коврики и аксессуары|Nauşnikler we kolonkalar~Наушники и колонки|Printer boýaglary~Краски для принтеров");
   addCat("Hojalyk", "Öý-hojalyk harytlary", "Хозяйственные товары", "🏠", "img/hojalyk.jpg", "Suw çüýşeleri we termoslar~Бутылки для воды и термосы|Interýer bezegleri we sagatlar~Декор интерьера и часы|Hoşboý yslar we arassaçylyk~Освежители и хозтовары|Zibil bedrelere we beýlekiler~Урны и прочие товары");
-  var dictPairs = [
+   var dictPairs = [
+    { ru: "карандаши", tk: "galamlar" }, { ru: "ручки", tk: "ruçkalar" }, { ru: "тетради", tk: "depderler" },
     { ru: "шариковая ручка", tk: "şarikli ruçka" }, { ru: "гелевая ручка", tk: "gelli ruçka" },
     { ru: "простой карандаш", tk: "ýönekeý galam" }, { ru: "цветные карандаши", tk: "reňkli galamlar" },
     { ru: "тетрадь", tk: "depder" }, { ru: "ручка", tk: "ruçka" }, { ru: "карандаш", tk: "galam" },
@@ -72,7 +73,6 @@
     { ru: "акварель", tk: "akwarel" }, { ru: "гуашь", tk: "guaş" }, { ru: "кисть", tk: "çotga" },
     { ru: "пластилин", tk: "plastilin" }, { ru: "книга", tk: "kitap" }, { ru: "скотч", tk: "skoç" }
   ];
-
   var compiledRegex = dictPairs.map(function (p) {
     var escRu = p.ru.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     var escTk = p.tk.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1049,10 +1049,11 @@
     document.getElementById("homeTopBlocks").style.display = isFiltered ? "none" : "block";
     document.getElementById("fBadge").style.display = (fc || fsub || fBrand || hasPriceF || fOnlyPromo) ? "inline" : "none";
 
-    if (q && q.length >= 3 && q !== lastLoggedSearch) {
-      lastLoggedSearch = q;
-      fetch("send.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "search_log", q: q }) }).catch(function () {});
-    }
+ var isPhpHost = location.hostname !== "" && location.hostname.indexOf("github.io") === -1;
+ if (isPhpHost && q && q.length >= 3 && q !== lastLoggedSearch) {
+   lastLoggedSearch = q;
+   fetch("send.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "search_log", q: q }) }).catch(function () {});
+ }
 
     var matched = [];
     for (var i = 0; i < db.length; i++) {
@@ -1786,14 +1787,27 @@
     render();
   }
 
-  var searchTimer;
+    var searchTimer;
   var qInputEl = document.getElementById("q");
   if (qInputEl) {
-    qInputEl.oninput = function () { clearTimeout(searchTimer); searchTimer = setTimeout(doSearchNow, 120); };
-    qInputEl.onkeyup = function () { clearTimeout(searchTimer); searchTimer = setTimeout(doSearchNow, 120); };
-    qInputEl.onsearch = function () { clearTimeout(searchTimer); doSearchNow(); };
-    qInputEl.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); clearTimeout(searchTimer); doSearchNow(); this.blur(); } };
+    var triggerSearch = function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(doSearchNow, 100);
+    };
+    qInputEl.addEventListener("input", triggerSearch);
+    qInputEl.addEventListener("change", doSearchNow);
+    qInputEl.addEventListener("compositionend", doSearchNow);
+    qInputEl.addEventListener("search", doSearchNow);
+    qInputEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        doSearchNow();
+        this.blur();
+      }
+    });
   }
+
   document.getElementById("hideZero").onchange = function () { displayLimit = 40; render(); };
   document.getElementById("clrQ").onclick = function () { document.getElementById("q").value = ""; displayLimit = 40; render(); };
   document.getElementById("btnExitCat").onclick = resetAllFilters;

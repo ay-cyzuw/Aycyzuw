@@ -1,10 +1,10 @@
-var CACHE_NAME = 'aycyzuw-v40';
+var CACHE_NAME = 'aycyzuw-v41';
 var ASSETS = [
   './',
   './index.html',
   './style.css?v=38',
-  './app.js?v=40',
-  './baza.js?v=40',
+  './app.js?v=41',
+  './baza.js?v=41',
   './js/xlsx.full.min.js',
   './manifest.json'
 ];
