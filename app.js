@@ -520,7 +520,8 @@
       if (x.s <= 0) {
         stkEl.style.display = "block";
         stkEl.style.color = "var(--err)";
-        stkEl.innerText = lang === "tk" ? "❌ Häzirki wagtda gutardy" : "❌ Нет в наличии";
+       stkEl.innerText = lang === "tk" ? "Häzirki wagtda gutardy" : "Нет в наличии";
+
       } else {
         stkEl.style.display = "none";
         stkEl.innerText = "";
@@ -1725,7 +1726,6 @@
     processImportedRows(rows);
     document.getElementById("pasteBox").value = "";
   };
-
   var isSubmittingOrder = false;
   document.getElementById("btnOrd").onclick = function () {
     if (isSubmittingOrder) return;
@@ -1776,11 +1776,24 @@
     else { resetAllFilters(); showTab("home"); }
   };
 
+  function doSearchNow() {
+    displayLimit = 40;
+    var qEl = document.getElementById("q");
+    if (qEl && qEl.value.trim()) {
+      document.getElementById("fcat").value = "";
+      document.getElementById("fsub").value = "";
+    }
+    render();
+  }
+
   var searchTimer;
   var qInputEl = document.getElementById("q");
-  qInputEl.addEventListener("input", function () { clearTimeout(searchTimer); searchTimer = setTimeout(function () { displayLimit = 40; render(); }, 150); });
-  qInputEl.addEventListener("search", function () { clearTimeout(searchTimer); displayLimit = 40; render(); });
-  qInputEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); displayLimit = 40; render(); this.blur(); } });
+  if (qInputEl) {
+    qInputEl.oninput = function () { clearTimeout(searchTimer); searchTimer = setTimeout(doSearchNow, 120); };
+    qInputEl.onkeyup = function () { clearTimeout(searchTimer); searchTimer = setTimeout(doSearchNow, 120); };
+    qInputEl.onsearch = function () { clearTimeout(searchTimer); doSearchNow(); };
+    qInputEl.onkeydown = function (e) { if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); clearTimeout(searchTimer); doSearchNow(); this.blur(); } };
+  }
   document.getElementById("hideZero").onchange = function () { displayLimit = 40; render(); };
   document.getElementById("clrQ").onclick = function () { document.getElementById("q").value = ""; displayLimit = 40; render(); };
   document.getElementById("btnExitCat").onclick = resetAllFilters;
@@ -1812,7 +1825,6 @@
   document.getElementById("btnSaveAddr").onclick = function () { userAddr = { nm: document.getElementById("svNm").value.trim(), ph: document.getElementById("svPh").value.trim(), ad: document.getElementById("svAd").value.trim() }; lsSet("ay_uaddr", userAddr); closeModalEl("addrModal"); showToast("✅ Ýatda saklandy!"); };
   document.getElementById("goCall").onclick = function () { location.href = "tel:" + String(smsPh).replace(/[^0-9+]/g, ""); };
   document.getElementById("goSms").onclick = function () { location.href = "sms:" + String(smsPh).replace(/[^0-9+]/g, ""); };
-
   document.getElementById("admPass").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("btnCheckAdm").click(); });
   document.getElementById("qtyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("btnConfirmQty").click(); });
 
