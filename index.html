@@ -12,10 +12,10 @@
   <link rel="apple-touch-icon" href="img/logo.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f4c81">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 
@@ -29,14 +29,15 @@
           <img id="logoImg" src="img/logo.png" alt="AÝ-ÇYZUW">
           <div id="logoTxt">AÝ-<span>ÇYZUW</span></div>
         </div>
-        <form class="sbox" id="searchBoxMain" onsubmit="event.preventDefault();document.getElementById('q').blur();">
+        <form class="sbox" id="searchBoxMain" onsubmit="return false;">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="q" placeholder="Haryt ady ýa-da barkod boýunça gözleg..." autocomplete="off">
+          <input type="search" id="q" placeholder="Haryt ady ýa-da brend boýunça gözleg..." autocomplete="off">
           <span class="clr-q" id="clrQ">✕</span>
         </form>
       </div>
     </div>
   </header>
+
   <main class="container">
     <section id="s-home" class="sec act">
       <div id="homeTopBlocks">
@@ -94,7 +95,7 @@
             </div>
           </div>
         </div>
-
+<!-- BÖLEK 1 SOŇY -->
         <div class="promo-showcase" id="promoSection" style="display:none">
           <div class="promo-hdr">
             <div class="promo-title-wrap">
@@ -138,6 +139,7 @@
         <button class="btn2" id="btnLoadMore">Ýene görkez</button>
       </div>
     </section>
+
     <section id="s-menu" class="sec">
       <div class="stitle">
         <span class="sec-h2" data-tk="Kategoriýalar" data-ru="Категории">Kategoriýalar</span>
@@ -201,6 +203,7 @@
       </div>
       <div class="pgrid" id="fgrid"></div>
     </section>
+<!-- BÖLEK 2 SOŇY -->
     <section id="s-prof" class="sec">
       <div class="stitle"><span class="sec-h2" data-tk="Şahsy otag" data-ru="Личный кабинет">Şahsy otag</span></div>
       <div class="prof-grid-wrap">
@@ -228,6 +231,7 @@
           <div class="si-item" style="border-bottom:none"><div class="si-ico">✉️</div><div class="si-body"><div class="si-lbl" data-tk="Elektron poçta" data-ru="Электронная почта">Elektron poçta</div><div class="si-val">aycyzuw.tm.arkadag@gmail.com</div></div></div>
         </div>
       </div>
+
       <div class="adm-box" id="adminPanel" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <b style="color:var(--p);font-size:16px">⚙️ Admin Dolandyryş</b>
@@ -274,7 +278,7 @@
           <div id="admStockCount" style="font-size:11.5px;color:var(--m);margin-bottom:6px;font-weight:700"></div>
           <div id="stockList" style="max-height:360px;overflow-y:auto"></div>
         </div>
-
+<!-- BÖLEK 3 SOŇY -->
         <div class="adm-pane" id="adm-pane-low" style="display:none">
           <select id="admLowCatSel" onchange="renderLowStockReport()"></select>
           <select id="admLowMaxQty" onchange="renderLowStockReport()">
@@ -325,6 +329,7 @@
       <div id="olist" style="max-width:620px;margin:0 auto"></div>
     </section>
   </main>
+
   <nav class="nav">
     <button class="nbtn act" data-t="home">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -361,7 +366,6 @@
       <div class="det-img-box" id="detImgBoxClick">
         <span class="det-promo-tag" id="detPromoBadge" style="display:none"></span>
         <div id="detImgWrap"></div>
-        <span class="zoom-hint">🔍</span>
       </div>
       <div class="det-thumbs" id="detThumbs" style="display:none"></div>
     </div>
@@ -377,12 +381,11 @@
         </div>
       </div>
       <div class="det-name" id="detName"></div>
-      <div id="detStockBadge" style="margin-top:6px;font-size:12px;font-weight:700"></div>
+      <div id="detStockBadge" style="display:none;margin-top:6px;font-size:12px;font-weight:700"></div>
       <div class="det-desc" id="detDesc"></div>
       <div class="det-act-box" id="detBarWrap"></div>
     </div>
     <div class="det-spec">
-      <div class="spec-row"><span style="color:var(--m)" data-tk="Haryt kody (Barkod):" data-ru="Код товара (Штрихкод):">Haryt kody (Barkod):</span><b id="detCodeCopy" style="cursor:pointer;color:var(--p)" title="Kopiýalamak üçin basyň"></b></div>
       <div class="spec-row"><span style="color:var(--m)" data-tk="Bölüm:" data-ru="Категория:">Bölüm:</span><b id="detCat"></b></div>
       <div class="spec-row" style="border:none"><span style="color:var(--m)" data-tk="Kiçi bölüm:" data-ru="Подкатегория:">Kiçi bölüm:</span><b id="detSub"></b></div>
     </div>
@@ -391,7 +394,7 @@
       <div class="sim-scroll" id="detSim"></div>
     </div>
   </div>
-
+<!-- BÖLEK 4 SOŇY -->
   <div class="zoom-modal" id="zoomModal">
     <div class="zoom-top-bar">
       <div class="zoom-counter" id="zoomCounter"></div>
@@ -408,6 +411,7 @@
     <button class="zoom-nav next" id="zoomNext">›</button>
     <div class="zoom-tip" id="zoomTip">Ulaltmak üçin surata 2 gezek basyň ýa-da barmak bilen ýaýyň</div>
   </div>
+
   <div class="chk-page" id="chkPage">
     <div class="det-top">
       <button class="det-back" id="chkBack">‹</button>
@@ -539,7 +543,7 @@
   </div>
 
   <script src="js/xlsx.full.min.js"></script>
-  <script src="baza.js?v=37"></script>
-  <script src="app.js?v=37"></script>
+  <script src="baza.js?v=38"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>

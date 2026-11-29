@@ -110,6 +110,7 @@
     };
     return String(s || "").toLowerCase().split("").map(function (ch) { return map[ch] !== undefined ? map[ch] : ch; }).join("");
   }
+// BÖLEK 1 SOŇY
   function detectCatSub(name) {
     var s = String(name).toLowerCase();
     if (/флеш|fles|диск|disk|cd-r|dvd|мышь|мышк|коврик|наушник|inpods|ultrapods|колонка|kalonka|принтер|printer|inkbank|usb|adapter|модем/.test(s)) {
@@ -226,7 +227,7 @@
     }
     return cleanList;
   }
-
+// BÖLEK 2 SOŇY
   function lsGet(k, d) {
     try {
       var v = localStorage.getItem(k);
@@ -276,7 +277,12 @@
   }
 
   function makePlaceholderHtml(catId) {
-    return '<div class="p-ph"><span style="font-size:32px;line-height:1">' + getCatIcon(catId) + '</span><span>AÝ-ÇYZUW</span></div>';
+    var ico = getCatIcon(catId);
+    return '<div class="p-ph">' +
+      '<img src="img/logo.png" alt="AÝ-ÇYZUW" style="width:52px;height:52px;object-fit:contain;padding:0;opacity:0.9" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'">' +
+      '<span style="display:none;font-size:32px;line-height:1">' + ico + '</span>' +
+      '<span>AÝ-ÇYZUW</span>' +
+      '</div>';
   }
 
   function getProdImgUrl(x) {
@@ -332,6 +338,7 @@
       lsSet("ay_cart", cart);
     }
   }
+// BÖLEK 3 SOŇY
   function flyToCart(el, imgUrl) {
     if (!el) return;
     var card = el.closest(".card") || el.closest(".det-info") || el;
@@ -430,6 +437,7 @@
     renderFavs();
     if (curDet && curDet.id === id) updDetFav(id);
   }
+
   var detGalleryImgs = [];
   var curZoomIdx = 0;
 
@@ -510,30 +518,15 @@
     var stkEl = document.getElementById("detStockBadge");
     if (stkEl) {
       if (x.s <= 0) {
+        stkEl.style.display = "block";
         stkEl.style.color = "var(--err)";
         stkEl.innerText = lang === "tk" ? "❌ Häzirki wagtda gutardy" : "❌ Нет в наличии";
-      } else if (x.s <= 3) {
-        stkEl.style.color = "var(--a)";
-        stkEl.innerText = lang === "tk" ? "⚠️ Az galdy (Elýeterli: " + x.s + " sany)" : "⚠️ Осталось мало (В наличии: " + x.s + " шт)";
       } else {
-        stkEl.style.color = "var(--ok)";
-        stkEl.innerText = lang === "tk" ? "✅ Elýeterli: " + x.s + " sany" : "✅ В наличии: " + x.s + " шт";
+        stkEl.style.display = "none";
+        stkEl.innerText = "";
       }
     }
-
-    var codeEl = document.getElementById("detCodeCopy");
-    if (codeEl) {
-      var cleanCode = String(x.id).split("_").shift();
-      codeEl.innerText = cleanCode + " 📋";
-      codeEl.onclick = function () {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(cleanCode).then(function () {
-            showToast(lang === "tk" ? "📋 Barkod kopiýalandy: " + cleanCode : "📋 Штрихкод скопирован: " + cleanCode);
-          });
-        }
-      };
-    }
-
+// BÖLEK 4 SOŇY
     var prcEl = document.getElementById("detPrc");
     var oldEl = document.getElementById("detOldPrc");
     var pBadge = document.getElementById("detPromoBadge");
@@ -564,6 +557,7 @@
     document.getElementById("detTopShare").innerHTML = shSvg;
     updDetFav(x.id);
     updDetBtn(x);
+
     var baseImg = getProdImgUrl(x);
     detGalleryImgs = [baseImg];
     curZoomIdx = 0;
@@ -655,6 +649,7 @@
       history.replaceState({ modal: "detPage" }, "", "#product=" + encodeURIComponent(x.id));
     } catch (e) {}
   }
+// BÖLEK 5 SOŇY
   var zoomScale = 1, zoomX = 0, zoomY = 0;
   var zDragging = false, zStartX = 0, zStartY = 0, zPinchDist = 0, zLastTap = 0;
 
@@ -763,6 +758,7 @@
       zDragging = false;
     }
   }, { passive: true });
+// BÖLEK 6 SOŇY
   function makeCard(x) {
     var card = document.createElement("div");
     card.className = "card";
@@ -886,6 +882,7 @@
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+// BÖLEK 7 SOŇY
   function renderCatalogGrid() {
     var g2 = document.getElementById("cgrid2");
     var subHdr = document.getElementById("catSubHeader");
@@ -1036,9 +1033,11 @@
     renderFilterList();
     renderPromoSection();
   }
+// BÖLEK 8 SOŇY
   var lastLoggedSearch = "";
   function render() {
-    var qv = document.getElementById("q").value.trim(), q = qv.toLowerCase();
+    var qEl = document.getElementById("q");
+    var qv = qEl ? qEl.value.trim() : "", q = qv.toLowerCase();
     var qTokens = normSearch(qv).split(/\s+/).filter(Boolean);
     var fc = document.getElementById("fcat").value, fsub = document.getElementById("fsub").value;
     var hz = document.getElementById("hideZero").checked, pg = document.getElementById("pgrid");
@@ -1100,7 +1099,7 @@
 
     var showCnt = Math.min(displayLimit, matched.length);
     var frag = document.createDocumentFragment();
-        for (var k = 0; k < showCnt; k++) {
+    for (var k = 0; k < showCnt; k++) {
       try {
         frag.appendChild(makeCard(matched[k]));
       } catch (err) {
@@ -1150,7 +1149,7 @@
     renderFavs(); render(); renderPromoSection();
     showToast(lang === "tk" ? "🗑️ Halananlar arassalandy" : "🗑️ Избранное очищено");
   };
-
+// BÖLEK 9 SOŇY
   window.switchAdmTab = function (tabName, btnEl) {
     var tabs = document.querySelectorAll(".adm-tab");
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("act");
@@ -1249,7 +1248,7 @@
       sl.appendChild(row);
     });
   };
-
+// BÖLEK 10 SOŇY
   function initLowStockSelect() {
     var sel = document.getElementById("admLowCatSel");
     if (!sel) return;
@@ -1373,7 +1372,7 @@
         '</select><button class="ctrl-btn" style="color:var(--err);height:32px" onclick="deleteLiveOrder(\'' + oidSafe + '\')">🗑️</button></div></div>';
     }).join("");
   };
-
+// BÖLEK 11 SOŇY
   window.loadAdminServerData = function () {
     if (!adminSessionPass) return;
     fetch("send.php", {
@@ -1484,7 +1483,7 @@
     }
     ol.innerHTML = h;
   }
-
+// BÖLEK 12 SOŇY
   function updCart() {
     var c = 0, subTot = 0, cl = document.getElementById("clist"), invList = document.getElementById("invItemsList");
     cl.innerHTML = "";
@@ -1587,6 +1586,7 @@
       document.getElementById("invGrand").innerText = grandTot.toFixed(2) + " m";
     }
   }
+// BÖLEK 13 SOŇY
   window.toggleCityDrop = function (e) { if (e) e.stopPropagation(); var w = document.getElementById("cityDropWrap"); if (w) w.classList.toggle("open"); };
   window.selectCityOpt = function (val, el) {
     document.getElementById("citySel").value = val;
@@ -1678,7 +1678,7 @@
     lsSet("ay_lang", l);
     var els = document.querySelectorAll("[data-tk]");
     for (var i = 0; i < els.length; i++) els[i].innerText = els[i].getAttribute("data-" + l);
-    document.getElementById("q").placeholder = l === "tk" ? "Haryt ady ýa-da barkod boýunça gözleg..." : "Поиск по названию или штрихкоду...";
+    document.getElementById("q").placeholder = l === "tk" ? "Haryt ady ýa-da brend boýunça gözleg..." : "Поиск по названию или бренду...";
     initF(); render(); updCart();
     if (!silent) showToast(l === "tk" ? "🇹🇲 Dil: Türkmençe" : "🇷🇺 Язык: Русский");
   }
@@ -1700,6 +1700,7 @@
       if (Math.abs(diff) > 45) window.goSlide(diff < 0 ? curSlide + 1 : curSlide - 1);
     }, { passive: true });
   }
+// BÖLEK 14 SOŇY
   document.getElementById("btnClearCart").onclick = function () { cart = []; lsSet("ay_cart", cart); updCart(); render(); showToast(lang === "tk" ? "🗑️ Sebet arassalandy" : "🗑️ Корзина очищена"); };
   document.getElementById("btnOpenCheckout").onclick = function () {
     if (userAddr.nm && !document.getElementById("nm").value) document.getElementById("nm").value = userAddr.nm;
@@ -1767,6 +1768,7 @@
       isSubmittingOrder = false; btn.disabled = false; btn.innerText = lang === "tk" ? "✅ Sargyt et" : "✅ Оформить заказ";
     });
   };
+// BÖLEK 15 SOŇY
   document.getElementById("detBack").onclick = function () { closeModalEl("detPage"); };
   document.getElementById("logoBtn").onclick = function () {
     taps++; clearTimeout(tt); tt = setTimeout(function () { taps = 0; }, 800);
@@ -1775,7 +1777,10 @@
   };
 
   var searchTimer;
-  document.getElementById("q").addEventListener("input", function () { clearTimeout(searchTimer); searchTimer = setTimeout(function () { displayLimit = 40; render(); }, 180); });
+  var qInputEl = document.getElementById("q");
+  qInputEl.addEventListener("input", function () { clearTimeout(searchTimer); searchTimer = setTimeout(function () { displayLimit = 40; render(); }, 150); });
+  qInputEl.addEventListener("search", function () { clearTimeout(searchTimer); displayLimit = 40; render(); });
+  qInputEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); displayLimit = 40; render(); this.blur(); } });
   document.getElementById("hideZero").onchange = function () { displayLimit = 40; render(); };
   document.getElementById("clrQ").onclick = function () { document.getElementById("q").value = ""; displayLimit = 40; render(); };
   document.getElementById("btnExitCat").onclick = resetAllFilters;
