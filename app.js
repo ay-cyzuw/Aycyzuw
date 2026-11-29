@@ -1775,7 +1775,7 @@
     if (taps === 3) { taps = 0; document.getElementById("admPass").value = ""; openModalEl("admLogin"); setTimeout(function () { document.getElementById("admPass").focus(); }, 100); }
     else { resetAllFilters(); showTab("home"); }
   };
-
+  window._runSearch = doSearchNow;
   function doSearchNow() {
     displayLimit = 40;
     var qEl = document.getElementById("q");
